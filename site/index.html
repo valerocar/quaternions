@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Quaternion Class Notes</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+	<link rel="stylesheet" href="/styles/light.css">
+	<script>
+		window.MathJax = { tex: { inlineMath: [['$','$'], ['\\(','\\)']] }, svg: { fontCache: 'global' } };
+	</script>
+	<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+</head>
+<body>
+	<section class="section">
+		<div class="container content">
+			<h1 class="title is-3">Quaternions</h1>
+			<p class="subtitle is-5 has-text-grey">A concise set of class notes with interactive figures.</p>
+
+			<h2 class="title is-4">Definition</h2>
+			<p>
+				A quaternion is an element of $\mathbb{H}$ that can be written as $q = a + \vec{v}$ with real part $a\in\mathbb{R}$ and vector part $\vec{v}\in\mathbb{R}^3$.
+			</p>
+			<p>
+				In scalar–vector form, quaternion multiplication is
+			</p>
+			<p>
+				$\displaystyle (a + \vec{v})\,(b + \vec{w})\;=\;\big( a b - \vec{v}\cdot\vec{w} \big)\; +\; \big( a\,\vec{w} + b\,\vec{v} + \vec{v} \times \vec{w} \big)$, where $\cdot$ is the Euclidean dot product and $\times$ denotes the cross product.
+			</p>
+			<p>
+				Why the minus sign? If $\vec{v}$ is a pure vector (real part zero), then
+				$\,\vec{v}\,\vec{v} = -\,\vec{v}\cdot\vec{v} + \vec{v}\times\vec{v} = -\lVert\vec{v}\rVert^2$.
+				In particular, unit basis vectors square to $-1$, so $\mathbf{i}^2=\mathbf{j}^2=\mathbf{k}^2=-1$, as desired.
+			</p>
+			<p>
+				With coordinates $(a, x, y, z)$ for $a+\vec{v}$, we denote $1=(1,0,0,0)$, $\,\mathbf{i}=(0,1,0,0)$, $\,\mathbf{j}=(0,0,1,0)$, $\,\mathbf{k}=(0,0,0,1)$. Using the product above, one deduces:
+			</p>
+			<ul>
+				<li>$\mathbf{i}^2 = \mathbf{j}^2 = \mathbf{k}^2 = -1$</li>
+				<li>$\mathbf{i}\,\mathbf{j} = \mathbf{k}$, $\;\mathbf{j}\,\mathbf{k} = \mathbf{i}$, $\;\mathbf{k}\,\mathbf{i} = \mathbf{j}$</li>
+				<li>Anti-commutation: $\mathbf{i}\,\mathbf{j} = -\mathbf{j}\,\mathbf{i}$, and cyclic permutations</li>
+			</ul>
+
+			<h3 class="title is-5">Matrix representation</h3>
+			<p>
+				Like complex numbers act by $2\times2$ real matrices, quaternions act by $4\times4$ real matrices via left multiplication in the basis $\{1,\mathbf{i},\mathbf{j},\mathbf{k}\}$. For $q = a + b\,\mathbf{i} + c\,\mathbf{j} + d\,\mathbf{k}$ and $x = x_0 + x_1\,\mathbf{i} + x_2\,\mathbf{j} + x_3\,\mathbf{k}$,
+			</p>
+			<p>
+				\[
+				L_q(x) = qx \quad\leftrightarrow\quad
+				\begin{pmatrix}
+				 a & -b & -c & -d \\
+				 b &  a & -d &  c \\
+				 c &  d &  a & -b \\
+				 d & -c &  b &  a
+				\end{pmatrix}
+				\begin{pmatrix} x_0 \\ x_1 \\ x_2 \\ x_3 \end{pmatrix}.
+				\]
+			</p>
+			<p>
+				Right multiplication $x\mapsto xq$ is represented by a similar $4\times4$ matrix with a different sign pattern. For unit $q$, $L_q$ is an orthogonal matrix with determinant $+1$.
+			</p>
+
+			<h3 class="title is-5">Product in coordinates</h3>
+			<p>
+				Let $q = a + b\,\mathbf{i} + c\,\mathbf{j} + d\,\mathbf{k}$ and $r = a' + b'\,\mathbf{i} + c'\,\mathbf{j} + d'\,\mathbf{k}$. Then
+			</p>
+			<p>
+				\[
+				\begin{aligned}
+				qr\;=\;&(a a' - b b' - c c' - d d')\\
+				&+\; (a b' + b a' + c d' - d c')\,\mathbf{i}\\
+				&+\; (a c' - b d' + c a' + d b')\,\mathbf{j}\\
+				&+\; (a d' + b c' - c b' + d a')\,\mathbf{k}\,.
+				\end{aligned}
+				\]
+			</p>
+
+			<h3 class="title is-5">Symmetric and antisymmetric parts</h3>
+			<p>
+				For pure quaternions $\,\vec{v},\vec{w}$, the product and its reverse are
+			</p>
+			<p>
+				$\displaystyle \vec{v}\,\vec{w}= -\,\vec{v}\cdot\vec{w} + \vec{v} \times \vec{w},\qquad \vec{w}\,\vec{v}= -\,\vec{v}\cdot\vec{w} - \vec{v} \times \vec{w}.$
+			</p>
+			<p>
+				Hence the <em>symmetric part</em> encodes the dot product (up to a minus sign) and the <em>antisymmetric part</em> encodes the cross product:
+			</p>
+			<p>
+				$\displaystyle \frac{1}{2}\big(\vec{v}\,\vec{w} + \vec{w}\,\vec{v}\big) = -\,\vec{v}\cdot\vec{w},$
+			</p>
+			<p>
+				$\displaystyle \frac{1}{2}\big(\vec{v}\,\vec{w} - \vec{w}\,\vec{v}\big) = \vec{v} \times \vec{w}.$
+			</p>
+
+			<h3 class="title is-5">Conjugate, norm, and inverse</h3>
+			<p>
+				The conjugate of $q = a + \vec{v}$ is $\overline{q} = a - \vec{v}$. The <em>norm squared</em> is recovered as
+			</p>
+			<p>
+				$\displaystyle \lVert q \rVert^2 \;=\; q\,\overline{q} \;=\; \overline{q}\,q \;=\; a^2 + \lVert\vec{v}\rVert^2.$
+			</p>
+			<p>
+				If $q \neq 0$, its inverse is
+			</p>
+			<p>
+				$\displaystyle q^{-1} \;=\; \frac{\overline{q}}{\lVert q \rVert^2}.$
+			</p>
+			<p>
+				<em>Multiplicativity of the norm.</em> For all $q,r$, we have
+			</p>
+			<p>
+				\[
+				\lVert q r \rVert^2 \,=\, (q r)\,\overline{(q r)} \,=\, q\,r\,\overline{r}\,\overline{q} \,=\, q\,\lVert r \rVert^2\,\overline{q} \,=\, \lVert r \rVert^2\,\lVert q \rVert^2,
+				\]
+			</p>
+			<p>
+				so $\lVert q r \rVert = \lVert q \rVert\,\lVert r \rVert$.
+			</p>
+
+			<h2 class="title is-4">Algebraic structure</h2>
+			<div class="box is-shadowless">
+				<p><strong>Closure.</strong> For $q=a+\vec{v}$ and $r=b+\vec{w}$, the product is $(ab-\vec{v}\cdot\vec{w}) + (a\,\vec{w}+b\,\vec{v}+\vec{v}\times\vec{w})\in\mathbb{R}\oplus\mathbb{R}^3$.</p>
+				<p><strong>Associativity.</strong> Writing $q r = (\alpha,\,\vec{u})$ from the product rule, expand both $(q r) s$ and $q (r s)$. Using bilinearity of $\cdot$ and $\times$, together with the vector identities</p>
+				<p>
+				\[
+				\begin{aligned}
+				\vec{x}\times(\vec{y}\times\vec{z}) &= (\vec{x}\cdot\vec{z})\,\vec{y} - (\vec{x}\cdot\vec{y})\,\vec{z},\\
+				(\vec{x}\times\vec{y})\times\vec{z} &= (\vec{x}\cdot\vec{z})\,\vec{y} - (\vec{y}\cdot\vec{z})\,\vec{x},\\
+				\vec{x}\cdot(\vec{y}\times\vec{z}) &= (\vec{x}\times\vec{y})\cdot\vec{z},
+				\end{aligned}
+				\]
+				</p>
+				<p>the scalar and vector parts match term-by-term, hence $(q r) s = q (r s)$.</p>
+				<p><strong>Identity.</strong> $1=(1,\vec{0})$ satisfies $1\,q = q\,1 = q$ by direct substitution.</p>
+				<p><strong>Inverses.</strong> For $q\neq 0$, $q\,\overline{q}=\lVert q\rVert^2$ implies $q^{-1}=\overline{q}/\lVert q\rVert^2$ and $q\,q^{-1}=q^{-1}\,q=1$.</p>
+				<p><strong>Non‑commutativity.</strong> For instance, $\mathbf{i}\,\mathbf{j}=\mathbf{k}$ while $\mathbf{j}\,\mathbf{i}=-\mathbf{k}$, so $\mathbf{i}\,\mathbf{j}\neq\mathbf{j}\,\mathbf{i}$.</p>
+			</div>
+
+			<h2 class="title is-4">Reflections in $\mathbb{R}^3$ via quaternions</h2>
+			<p>
+				Let $\vec{n}\in\mathbb{R}^3$ be a unit normal ($\lVert\vec{n}\rVert=1$). Identify $\vec{n}$ and $\vec{v}$ with pure quaternions. The reflection of $\vec{v}$ across the plane through the origin with normal $\vec{n}$ is
+			</p>
+			<p>
+				$\displaystyle \operatorname{Ref}_{\vec{n}}(\vec{v}) \;=\; \vec{n}\,\vec{v}\,\vec{n}.$
+			</p>
+			<p>
+				<em>Alternative derivation from the classical formula.</em> Starting with $\operatorname{Ref}_{\vec{n}}(\vec{v}) = \vec{v} - 2(\vec{v}\cdot\vec{n})\,\vec{n}$, use $\vec{v}\cdot\vec{n} = -\tfrac{1}{2}(\vec{n}\,\vec{v} + \vec{v}\,\vec{n})$ (scalar part identity) to get
+			</p>
+			<p>
+				\[
+			\begin{aligned}
+			\vec{v} - 2(\vec{v}\cdot\vec{n})\,\vec{n}
+			&= \vec{v} + (\vec{n}\,\vec{v} + \vec{v}\,\vec{n})\,\vec{n}\\
+			&= \vec{v} + (\vec{n}\,\vec{v})\,\vec{n} + \vec{v}\,(\vec{n}\,\vec{n})\\
+			&= \vec{v} + (\vec{n}\,\vec{v})\,\vec{n} - \vec{v} \qquad (\text{since } \vec{n}^2=-1)\\
+			&= \vec{n}\,\vec{v}\,\vec{n}.
+			\end{aligned}
+			\]
+			</p>
+			<p>
+				Composition of two reflections yields a rotation; see the rotation section below for the quaternion form.
+			</p>
+
+			<h2 class="title is-4">Unit quaternions and rotation</h2>
+			<p>
+				We derive rotations about a unit axis $\hat{u}$ using dot and cross products. Decompose $\vec{v}$ into components parallel and perpendicular to $\hat{u}$:
+			</p>
+			<p>
+				$\displaystyle \vec{v} = (\vec{v}\cdot\hat{u})\,\hat{u} \; + \; \underbrace{\big(\vec{v} - (\vec{v}\cdot\hat{u})\,\hat{u}\big)}_{\vec{v}_\perp,\; \vec{v}_\perp\cdot\hat{u}=0}.$
+			</p>
+			<p>
+				Rotating by angle $\theta$ about $\hat{u}$ keeps the parallel part fixed and rotates the perpendicular part in its plane. Using orthonormal geometry in that plane, we get <em>Rodrigues' formula</em>:
+			</p>
+			<p>
+				\[
+			\operatorname{Rot}_{\hat{u},\,\theta}(\vec{v}) \;=\; (\vec{v}\cdot\hat{u})\,\hat{u} \; + \; \cos\theta\,\vec{v}_\perp \; + \; \sin\theta\,(\hat{u}\times\vec{v}).
+			\]
+			</p>
+			<p>
+				The figure below illustrates axis $\hat{u}$, the decomposition of $\vec{v}$, and the rotated vector (see the z-axis example).
+			</p>
+			<p>
+				<em>From Rodrigues to quaternions using dot/cross identities.</em> Let $a=\cos(\tfrac{\theta}{2}),\; s=\sin(\tfrac{\theta}{2})$ so $\cos\theta=a^2-s^2$, $\sin\theta=2as$, and $1-\cos\theta=2s^2$. Using
+			</p>
+			<p>
+				$\displaystyle \hat{u}\cdot\vec{v} = -\tfrac{1}{2}(\hat{u}\,\vec{v} + \vec{v}\,\hat{u}), \quad \hat{u}\times\vec{v} = \tfrac{1}{2}(\hat{u}\,\vec{v} - \vec{v}\,\hat{u}), \quad \hat{u}^2=-1,$
+			</p>
+			<p>
+				we rewrite Rodrigues as
+			</p>
+			<p>
+				\[
+			\begin{aligned}
+			\operatorname{Rot}_{\hat{u},\,\theta}(\vec{v})
+			&= \cos\theta\,\vec{v} + (1-\cos\theta)(\vec{v}\cdot\hat{u})\,\hat{u} + \sin\theta\,(\hat{u}\times\vec{v})\\
+			&= (a^2-s^2)\,\vec{v} + (2s^2)\Big(-\tfrac{1}{2}(\hat{u}\,\vec{v}+\vec{v}\,\hat{u})\Big)\,\hat{u} + (2as)\Big(\tfrac{1}{2}(\hat{u}\,\vec{v}-\vec{v}\,\hat{u})\Big)\\
+			&= a^2\,\vec{v} - s^2\,\hat{u}\,\vec{v}\,\hat{u} + a s\,(\hat{u}\,\vec{v}-\vec{v}\,\hat{u})\\
+			&= (a + s\,\hat{u})\,\vec{v}\,(a - s\,\hat{u}).
+			\end{aligned}
+			\]
+			</p>
+			<p>
+				Thus the quaternion sandwich $\vec{v}\mapsto q\,\vec{v}\,q^{-1}$ with $q = a + s\,\hat{u}$ reproduces Rodrigues' rotation formula.
+			</p>
+
+			<h3 class="title is-5">Rotation matrix from unit quaternion</h3>
+			<p>
+				For unit quaternion $q = a + b\,\mathbf{i} + c\,\mathbf{j} + d\,\mathbf{k}$ with $a^2+b^2+c^2+d^2=1$, the rotation matrix $R_q$ acting on $\mathbb{R}^3$ via $\vec{v}\mapsto q\,\vec{v}\,q^{-1}$ is
+			</p>
+			<p>
+				\[
+				R_q = \begin{pmatrix}
+				1-2(c^2+d^2) & 2(ab-cd) & 2(ac+bd) \\
+				2(ab+cd) & 1-2(b^2+d^2) & 2(bc-ad) \\
+				2(ac-bd) & 2(bc+ad) & 1-2(b^2+c^2)
+				\end{pmatrix}.
+				\]
+			</p>
+			<p>
+				This follows from expanding $q\,\vec{v}\,q^{-1}$ using the quaternion product rule and collecting coefficients of $\mathbf{i},\mathbf{j},\mathbf{k}$.
+			</p>
+
+			<div class="box is-shadowless">
+				<h3 class="title is-5">Rotation about the z-axis</h3>
+				<iframe src="figures/axis_rotation.html" style="width:100%;height:520px;border:0;" loading="lazy"></iframe>
+			</div>
+
+			<h2 class="title is-4">Key identities</h2>
+			<ul>
+				<li>Normalization: $\lVert q \rVert = 1$ for rotation quaternions.</li>
+				<li>Composition: rotations compose via quaternion multiplication.</li>
+				<li>Conjugate: $q^{-1} = \overline{q}$ for unit $q$.</li>
+			</ul>
+		</div>
+	</section>
+</body>
+</html>
